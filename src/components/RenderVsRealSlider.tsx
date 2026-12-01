@@ -94,14 +94,14 @@ export default function RenderVsRealSlider() {
   }, [isDragging, handleMove])
 
   return (
-    <section id="comparador-3d" className="py-28 sm:py-36 bg-[#0a0a0a] text-white relative">
+    <section id="comparador-3d" className="py-28 sm:py-36 bg-[#faf3eb] text-neutral-900 border-t border-stone-200/70 relative">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 border-b border-neutral-800 pb-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 border-b border-stone-200/80 pb-8">
           <div>
-            <span className="text-xs font-mono uppercase tracking-widest text-red-500 font-medium">
+            <span className="text-xs font-mono uppercase tracking-widest text-red-600 font-medium">
               Fidelidad Constructiva
             </span>
-            <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-white mt-2">
+            <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-neutral-900 mt-2">
               Render 3D vs. Obra Real
             </h2>
           </div>
@@ -116,10 +116,10 @@ export default function RenderVsRealSlider() {
                   setActiveProjectIdx(idx)
                   setSliderPosition(50)
                 }}
-                className={`px-4 py-2 rounded-lg transition-all ${
+                className={`px-4 py-2 rounded-lg transition-all border ${
                   activeProjectIdx === idx
-                    ? "bg-neutral-800 text-white font-medium"
-                    : "text-neutral-500 hover:text-neutral-300"
+                    ? "bg-white text-neutral-900 border-stone-200 shadow-xs font-medium"
+                    : "border-transparent text-neutral-500 hover:text-neutral-900"
                 }`}
               >
                 0{idx + 1}. {comp.title}
@@ -133,7 +133,7 @@ export default function RenderVsRealSlider() {
           <div
             ref={containerRef}
             onPointerDown={handlePointerDown}
-            className="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden rounded-2xl border border-neutral-800 cursor-ew-resize select-none bg-neutral-950 [container-type:inline-size]"
+            className="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden rounded-2xl border border-stone-200 shadow-sm cursor-ew-resize select-none bg-white [container-type:inline-size]"
           >
             {/* Background Layer: Real Built Construction */}
             <img
@@ -157,7 +157,7 @@ export default function RenderVsRealSlider() {
 
               {/* Minimal Left Badge */}
               <div className="absolute top-5 left-5 z-20">
-                <span className="px-3 py-1 rounded-md bg-black/80 backdrop-blur-sm text-neutral-300 text-[11px] font-mono tracking-wider uppercase border border-white/10">
+                <span className="px-3 py-1 rounded-md bg-white/90 backdrop-blur-sm text-neutral-900 text-[11px] font-mono tracking-wider uppercase border border-stone-200/80 shadow-xs">
                   {activeProject.renderLabel}
                 </span>
               </div>
@@ -165,7 +165,7 @@ export default function RenderVsRealSlider() {
 
             {/* Minimal Right Badge */}
             <div className="absolute top-5 right-5 z-20">
-              <span className="px-3 py-1 rounded-md bg-black/80 backdrop-blur-sm text-neutral-300 text-[11px] font-mono tracking-wider uppercase border border-white/10">
+              <span className="px-3 py-1 rounded-md bg-white/90 backdrop-blur-sm text-neutral-900 text-[11px] font-mono tracking-wider uppercase border border-stone-200/80 shadow-xs">
                 {activeProject.realLabel}
               </span>
             </div>
@@ -192,37 +192,37 @@ export default function RenderVsRealSlider() {
                     setSliderPosition((prev) => Math.min(95, prev + (e.shiftKey ? 10 : 2)))
                   }
                 }}
-                className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white text-black shadow-lg flex items-center justify-center font-mono text-[10px] pointer-events-auto hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-red-500 transition-all cursor-grab active:cursor-grabbing"
+                className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white text-neutral-900 border border-stone-200 shadow-lg flex items-center justify-center font-mono text-[10px] pointer-events-auto hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-red-500 transition-all cursor-grab active:cursor-grabbing"
               >
                 ↔
               </div>
             </div>
 
             {/* Minimalist Bottom Bar */}
-            <div className="absolute bottom-4 inset-x-5 z-20 pointer-events-none flex items-center justify-between text-[11px] font-mono text-neutral-400">
-              <span className="bg-black/60 px-2 py-0.5 rounded">Desliza para contrastar precisión</span>
-              <span className="bg-black/60 px-2 py-0.5 rounded text-neutral-200">Fidelidad: {activeProject.fidelity}</span>
+            <div className="absolute bottom-4 inset-x-5 z-20 pointer-events-none flex items-center justify-between text-[11px] font-mono text-neutral-700">
+              <span className="bg-white/90 backdrop-blur-sm px-2.5 py-0.5 rounded border border-stone-200/70">Desliza para contrastar precisión</span>
+              <span className="bg-white/90 backdrop-blur-sm px-2.5 py-0.5 rounded border border-stone-200/70 text-neutral-900 font-medium">Fidelidad: {activeProject.fidelity}</span>
             </div>
           </div>
 
           {/* Minimalist Editorial Description */}
           <div className="flex flex-col sm:flex-row items-baseline justify-between gap-4 pt-2">
             <div className="space-y-1">
-              <div className="flex items-center gap-2 text-xs font-mono text-neutral-400">
-                <Eye className="w-3.5 h-3.5 text-red-500" />
+              <div className="flex items-center gap-2 text-xs font-mono text-neutral-500">
+                <Eye className="w-3.5 h-3.5 text-red-600" />
                 <span>{activeProject.location}</span>
               </div>
-              <p className="text-sm text-neutral-300 font-light max-w-2xl leading-relaxed">
+              <p className="text-sm text-neutral-600 font-light max-w-2xl leading-relaxed">
                 {activeProject.description}
               </p>
             </div>
 
             <a
               href="#cotizar"
-              className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-neutral-300 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-neutral-900 hover:text-red-600 transition-colors"
             >
               <span>Consultar Proyecto Similar</span>
-              <ArrowRight className="w-3 h-3 text-red-500" />
+              <ArrowRight className="w-3 h-3 text-red-600" />
             </a>
           </div>
         </div>

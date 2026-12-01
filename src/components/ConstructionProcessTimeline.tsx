@@ -103,14 +103,14 @@ export default function ConstructionProcessTimeline() {
   const currentStep = STEPS[activeStepIdx]
 
   return (
-    <section id="proceso" className="py-28 sm:py-36 bg-[#faf9f6] dark:bg-[#0c0a09] border-t border-neutral-200/60 dark:border-neutral-800/60">
+    <section id="proceso" className="py-28 sm:py-36 bg-[#faf3eb] border-t border-stone-200/70">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-6 mb-16 border-b border-neutral-200/80 dark:border-neutral-800/80 pb-6">
+        <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-6 mb-16 border-b border-stone-200/80 pb-6">
           <div>
-            <span className="text-xs font-mono uppercase tracking-widest text-red-600 dark:text-red-500 font-medium">
+            <span className="text-xs font-mono uppercase tracking-widest text-red-600 font-medium">
               Ruta Metodológica
             </span>
-            <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-neutral-900 dark:text-neutral-100 mt-2">
+            <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-neutral-900 mt-2">
               Proceso de Obra
             </h2>
           </div>
@@ -120,19 +120,19 @@ export default function ConstructionProcessTimeline() {
         </div>
 
         {/* Minimalist Horizontal Step Track */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-16 border-b border-neutral-200/80 dark:border-neutral-800/80 pb-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-16 border-b border-stone-200/80 pb-6">
           {STEPS.map((step, idx) => (
             <button
               key={step.number}
               type="button"
               onClick={() => setActiveStepIdx(idx)}
-              className={`text-left p-3 rounded-lg transition-colors font-mono text-xs ${
+              className={`text-left p-3 rounded-lg transition-all font-mono text-xs border ${
                 activeStepIdx === idx
-                  ? "bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 font-medium"
-                  : "text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-200"
+                  ? "bg-white border-red-600/80 text-neutral-900 shadow-xs font-medium"
+                  : "border-transparent text-neutral-500 hover:bg-white/60 hover:text-neutral-900"
               }`}
             >
-              <span className="block text-[11px] opacity-60 mb-0.5">0{idx + 1}.</span>
+              <span className={`block text-[11px] mb-0.5 ${activeStepIdx === idx ? "text-red-600 font-semibold" : "opacity-60"}`}>0{idx + 1}.</span>
               <span className="block font-medium truncate">{step.title}</span>
             </button>
           ))}
@@ -141,26 +141,26 @@ export default function ConstructionProcessTimeline() {
         {/* Minimalist Editorial Detail Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-baseline">
           <div className="lg:col-span-5 space-y-4">
-            <span className="text-5xl sm:text-6xl font-mono font-light text-neutral-300 dark:text-neutral-700 block">
+            <span className="text-5xl sm:text-6xl font-mono font-light text-stone-300 block">
               {currentStep.number}
             </span>
-            <span className="text-xs font-mono text-red-600 dark:text-red-500 uppercase tracking-widest block">
+            <span className="text-xs font-mono text-red-600 uppercase tracking-widest block">
               {currentStep.subtitle}
             </span>
-            <h3 className="text-2xl sm:text-3xl font-light text-neutral-900 dark:text-neutral-100 tracking-tight">
+            <h3 className="text-2xl sm:text-3xl font-light text-neutral-900 tracking-tight">
               {currentStep.title}
             </h3>
-            <p className="text-sm text-neutral-600 dark:text-neutral-400 font-light leading-relaxed pt-2">
+            <p className="text-sm text-neutral-600 font-light leading-relaxed pt-2">
               {currentStep.description}
             </p>
           </div>
 
-          <div className="lg:col-span-7 space-y-6 lg:border-l lg:border-neutral-200/80 dark:lg:border-neutral-800/80 lg:pl-12">
+          <div className="lg:col-span-7 space-y-6 lg:border-l lg:border-stone-200/80 lg:pl-12">
             <div>
               <span className="text-xs font-mono uppercase tracking-widest text-neutral-400 block mb-3">
                 Entregables de la Fase
               </span>
-              <ul className="space-y-2.5 font-mono text-xs text-neutral-700 dark:text-neutral-300">
+              <ul className="space-y-2.5 font-mono text-xs text-neutral-700">
                 {currentStep.deliverables.map((del, i) => (
                   <li key={i} className="flex items-center gap-2.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-red-600" />
@@ -170,13 +170,13 @@ export default function ConstructionProcessTimeline() {
               </ul>
             </div>
 
-            <div className="pt-4 border-t border-neutral-200/80 dark:border-neutral-800/80 flex items-center justify-between">
+            <div className="pt-4 border-t border-stone-200/80 flex items-center justify-between">
               <span className="text-xs font-mono text-neutral-500">
                 "{currentStep.highlights}"
               </span>
               <a
                 href="#cotizar"
-                className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-neutral-900 dark:text-white hover:text-red-600 transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-neutral-900 hover:text-red-600 transition-colors"
               >
                 <span>Cotizar esta Fase</span>
                 <ArrowRight className="w-3 h-3 text-red-600" />

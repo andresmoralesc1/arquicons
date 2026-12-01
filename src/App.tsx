@@ -13,7 +13,7 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp"
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans selection:bg-red-500 selection:text-white relative">
+    <div className="min-h-screen bg-[#faf3eb] text-[#2b3033] flex flex-col font-sans selection:bg-red-500 selection:text-white relative">
       {/* Sticky Header with Backdrop Blur on Scroll */}
       <StickyNavbar />
 

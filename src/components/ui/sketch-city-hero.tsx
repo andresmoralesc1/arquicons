@@ -162,7 +162,6 @@ const fmt = (n: number) => n.toLocaleString("en-US")
 
 const css = `
 .sch-root{--sch-paper:#faf3eb;--sch-bar:#ffffff;--sch-ink:#2b3033;--sch-soft:#4a4f52;--sch-line:rgba(43,48,51,.14);--sch-gutter:max(20px,6%,calc((100% - 1180px) / 2));container-type:size;container-name:sch;position:relative;width:100%;overflow:hidden;display:flex;flex-direction:column;background:var(--sch-paper);color:var(--sch-ink);font-family:'Newsreader',Georgia,'Times New Roman',serif;isolation:isolate}
-.dark .sch-root{--sch-paper:#110a02;--sch-bar:#1a1510;--sch-ink:#efe8de;--sch-soft:#cfc6ba;--sch-line:rgba(239,232,222,.16)}
 .sch-root *{box-sizing:border-box}
 .sch-root button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
 .sch-root a{color:inherit;text-decoration:none}
@@ -196,7 +195,6 @@ const css = `
 .sch-body{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
 .sch-stage{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .sch-art{position:absolute;left:0;top:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 9%);mask-image:linear-gradient(to right,transparent 0,#000 9%)}
-.dark .sch-art{filter:invert(1) hue-rotate(180deg)}
 .sch-layer{position:absolute;inset:0}
 .sch-layer img{position:absolute;inset:0}
 .sch-layer img{-webkit-mask-image:linear-gradient(to right,#000 40%,transparent 60%);mask-image:linear-gradient(to right,#000 40%,transparent 60%);-webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0}

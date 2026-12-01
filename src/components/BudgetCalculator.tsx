@@ -126,27 +126,27 @@ export default function BudgetCalculator() {
   const waUrl = `https://wa.me/${waPhone}?text=${waMessage}`
 
   return (
-    <section id="calculadora" className="py-28 sm:py-36 bg-[#faf9f6] dark:bg-[#0c0a09] border-t border-neutral-200/60 dark:border-neutral-800/60">
+    <section id="calculadora" className="py-28 sm:py-36 bg-[#faf3eb] border-t border-stone-200/70">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-6 mb-16 border-b border-neutral-200/80 dark:border-neutral-800/80 pb-6">
+        <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-6 mb-16 border-b border-stone-200/80 pb-6">
           <div>
-            <span className="text-xs font-mono uppercase tracking-widest text-red-600 dark:text-red-500 font-medium">
+            <span className="text-xs font-mono uppercase tracking-widest text-red-600 font-medium">
               Estimación Paramétrica
             </span>
-            <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-neutral-900 dark:text-neutral-100 mt-2">
+            <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-neutral-900 mt-2">
               Calculadora de Costos
             </h2>
           </div>
 
           {/* Currency switch */}
-          <div className="flex items-center gap-1 font-mono text-xs border border-neutral-200 dark:border-neutral-800 p-1 rounded-lg">
+          <div className="flex items-center gap-1 font-mono text-xs bg-white border border-stone-200 p-1 rounded-lg">
             <button
               type="button"
               onClick={() => setCurrency("COP")}
               className={`px-3 py-1 rounded transition-colors ${
                 currency === "COP"
-                  ? "bg-neutral-900 dark:bg-white text-white dark:text-black font-semibold"
-                  : "text-neutral-400 hover:text-neutral-700"
+                  ? "bg-[#faf3eb] text-neutral-900 font-semibold border border-stone-200"
+                  : "text-neutral-500 hover:text-neutral-900"
               }`}
             >
               🇨🇴 COP
@@ -156,8 +156,8 @@ export default function BudgetCalculator() {
               onClick={() => setCurrency("USD")}
               className={`px-3 py-1 rounded transition-colors ${
                 currency === "USD"
-                  ? "bg-neutral-900 dark:bg-white text-white dark:text-black font-semibold"
-                  : "text-neutral-400 hover:text-neutral-700"
+                  ? "bg-[#faf3eb] text-neutral-900 font-semibold border border-stone-200"
+                  : "text-neutral-500 hover:text-neutral-900"
               }`}
             >
               🇨🇷 USD
@@ -171,7 +171,7 @@ export default function BudgetCalculator() {
           <div className="lg:col-span-6 space-y-8">
             {/* 1. Sector */}
             <div className="space-y-3">
-              <span className="text-xs font-mono uppercase tracking-wider text-neutral-400 block">
+              <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 block">
                 01. Tipología de Proyecto
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -182,8 +182,8 @@ export default function BudgetCalculator() {
                     onClick={() => setSelectedSector(s.id)}
                     className={`p-3 rounded-lg text-left transition-all border text-xs ${
                       selectedSector === s.id
-                        ? "border-neutral-900 dark:border-white bg-white dark:bg-neutral-900 font-medium text-neutral-900 dark:text-white"
-                        : "border-transparent bg-neutral-100/70 dark:bg-neutral-900/40 text-neutral-500 hover:text-neutral-900"
+                        ? "border-red-600 bg-white font-medium text-neutral-900 shadow-xs"
+                        : "border-stone-200/70 bg-white/70 text-neutral-600 hover:bg-white hover:text-neutral-900"
                     }`}
                   >
                     <span className="block font-medium">{s.name}</span>
@@ -193,13 +193,13 @@ export default function BudgetCalculator() {
             </div>
 
             {/* 2. Area slider */}
-            <div className="space-y-3 pt-4 border-t border-neutral-200/60 dark:border-neutral-800/60">
+            <div className="space-y-3 pt-4 border-t border-stone-200/70">
               <div className="flex items-baseline justify-between">
-                <span className="text-xs font-mono uppercase tracking-wider text-neutral-400">
+                <span className="text-xs font-mono uppercase tracking-wider text-neutral-500">
                   02. Metros Cuadrados Proyectados
                 </span>
-                <span className="text-2xl font-mono font-light text-neutral-900 dark:text-white">
-                  {areaM2} <span className="text-sm font-normal text-neutral-400">m²</span>
+                <span className="text-2xl font-mono font-light text-neutral-900">
+                  {areaM2} <span className="text-sm font-normal text-neutral-500">m²</span>
                 </span>
               </div>
               <input
@@ -209,13 +209,13 @@ export default function BudgetCalculator() {
                 step={10}
                 value={areaM2}
                 onChange={(e) => setAreaM2(Number(e.target.value))}
-                className="w-full accent-neutral-900 dark:accent-white cursor-pointer h-1 bg-neutral-200 dark:bg-neutral-800 rounded"
+                className="w-full accent-red-600 cursor-pointer h-1 bg-white border border-stone-200 rounded"
               />
             </div>
 
             {/* 3. Finishes */}
-            <div className="space-y-3 pt-4 border-t border-neutral-200/60 dark:border-neutral-800/60">
-              <span className="text-xs font-mono uppercase tracking-wider text-neutral-400 block">
+            <div className="space-y-3 pt-4 border-t border-stone-200/70">
+              <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 block">
                 03. Nivel de Acabados
               </span>
               <div className="grid grid-cols-3 gap-2">
@@ -226,8 +226,8 @@ export default function BudgetCalculator() {
                     onClick={() => setFinishTier(t.id)}
                     className={`p-3 rounded-lg text-left transition-all border text-xs ${
                       finishTier === t.id
-                        ? "border-neutral-900 dark:border-white bg-white dark:bg-neutral-900 font-medium text-neutral-900 dark:text-white"
-                        : "border-transparent bg-neutral-100/70 dark:bg-neutral-900/40 text-neutral-500 hover:text-neutral-900"
+                        ? "border-red-600 bg-white font-medium text-neutral-900 shadow-xs"
+                        : "border-stone-200/70 bg-white/70 text-neutral-600 hover:bg-white hover:text-neutral-900"
                     }`}
                   >
                     <span className="block font-medium">{t.name}</span>
@@ -238,12 +238,12 @@ export default function BudgetCalculator() {
           </div>
 
           {/* Results Architectural Ledger */}
-          <div className="lg:col-span-6 space-y-6 lg:border-l lg:border-neutral-200/80 dark:lg:border-neutral-800/80 lg:pl-12">
+          <div className="lg:col-span-6 space-y-6 bg-white p-6 sm:p-8 rounded-2xl border border-stone-200/80 shadow-xs">
             <div className="space-y-1">
-              <span className="text-xs font-mono text-neutral-400 uppercase tracking-widest block">
+              <span className="text-xs font-mono text-neutral-500 uppercase tracking-widest block">
                 Total Estimado de Obra
               </span>
-              <div className="text-4xl sm:text-5xl font-mono font-light text-neutral-900 dark:text-white tracking-tight">
+              <div className="text-4xl sm:text-5xl font-mono font-light text-neutral-900 tracking-tight">
                 {formatPrice(animatedTotal)}
               </div>
               <p className="text-xs font-mono text-neutral-500 pt-1">
@@ -252,13 +252,13 @@ export default function BudgetCalculator() {
             </div>
 
             {/* Clean Breakdown List */}
-            <div className="border-t border-neutral-200/80 dark:border-neutral-800/80 pt-4 space-y-2.5 font-mono text-xs">
+            <div className="border-t border-stone-200/80 pt-4 space-y-2.5 font-mono text-xs">
               {breakdown.map((item, idx) => (
-                <div key={idx} className="flex justify-between items-baseline text-neutral-600 dark:text-neutral-400">
+                <div key={idx} className="flex justify-between items-baseline text-neutral-600">
                   <span className="truncate pr-2">
                     0{idx + 1}. {item.label}
                   </span>
-                  <span className="font-medium text-neutral-900 dark:text-white flex-shrink-0">
+                  <span className="font-medium text-neutral-900 flex-shrink-0">
                     {formatPrice(Math.round(item.amount))}
                   </span>
                 </div>
@@ -266,12 +266,12 @@ export default function BudgetCalculator() {
             </div>
 
             {/* Actions */}
-            <div className="pt-6 border-t border-neutral-200/80 dark:border-neutral-800/80 flex flex-col sm:flex-row gap-3">
+            <div className="pt-6 border-t border-stone-200/80 flex flex-col sm:flex-row gap-3">
               <a
                 href={waUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-neutral-950 dark:bg-neutral-100 text-white dark:text-neutral-950 hover:bg-neutral-800 text-xs font-mono uppercase tracking-wider font-medium transition-all"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-mono uppercase tracking-wider font-medium transition-all"
               >
                 <span>Validar por WhatsApp</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -280,7 +280,7 @@ export default function BudgetCalculator() {
               <button
                 type="button"
                 onClick={() => setShowPdfModal(true)}
-                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white text-xs font-mono uppercase tracking-wider transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-[#faf3eb] hover:bg-white border border-stone-200 text-neutral-800 text-xs font-mono uppercase tracking-wider transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Ficha PDF</span>
@@ -292,8 +292,8 @@ export default function BudgetCalculator() {
 
       {/* Minimalist Printable PDF Sheet Modal */}
       {showPdfModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="relative w-full max-w-2xl bg-white text-neutral-900 rounded-2xl p-8 border border-neutral-200 shadow-2xl max-h-[90vh] overflow-y-auto space-y-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/40 backdrop-blur-md animate-in fade-in duration-200">
+          <div className="relative w-full max-w-2xl bg-white text-neutral-900 rounded-2xl p-8 border border-stone-200 shadow-2xl max-h-[90vh] overflow-y-auto space-y-6">
             <button
               type="button"
               onClick={() => setShowPdfModal(false)}
@@ -302,7 +302,7 @@ export default function BudgetCalculator() {
               <X className="w-5 h-5" />
             </button>
 
-            <div className="border-b border-neutral-200 pb-4">
+            <div className="border-b border-stone-200 pb-4">
               <div className="flex justify-between items-baseline">
                 <div>
                   <h3 className="font-mono font-medium text-lg tracking-tight">ARQUICONS S.A.S.</h3>
@@ -312,7 +312,7 @@ export default function BudgetCalculator() {
               </div>
             </div>
 
-            <div className="grid grid-cols-4 gap-2 text-xs font-mono border-b border-neutral-200 pb-4">
+            <div className="grid grid-cols-4 gap-2 text-xs font-mono border-b border-stone-200 pb-4">
               <div>
                 <span className="text-neutral-400 block">SECTOR</span>
                 <span className="font-medium">{sector.name}</span>
@@ -333,7 +333,7 @@ export default function BudgetCalculator() {
 
             <div className="space-y-2 text-xs font-mono">
               {breakdown.map((item, idx) => (
-                <div key={idx} className="flex justify-between py-1 border-b border-neutral-100">
+                <div key={idx} className="flex justify-between py-1 border-b border-stone-100">
                   <span className="text-neutral-600">{item.label}</span>
                   <span className="font-medium">{formatPrice(Math.round(item.amount))}</span>
                 </div>
@@ -345,7 +345,7 @@ export default function BudgetCalculator() {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-neutral-900 text-white text-xs font-mono uppercase"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-red-600 hover:bg-red-700 text-white text-xs font-mono uppercase transition-colors"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>Imprimir / Guardar</span>
