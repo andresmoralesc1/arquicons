@@ -45,7 +45,14 @@ export default function ArchitecturalHero() {
         <SketchCityHero
           brand="ARQUICONS"
           menuLabel="Sectores"
-          menuItems={["Residencial", "Comercial", "Industrial", "Hoteles"]}
+          menuItems={[
+            { label: "Residencial", href: "#sectores" },
+            { label: "Comercial & Oficinas", href: "#sectores" },
+            { label: "Industrial", href: "#sectores" },
+            { label: "Hoteles & Estaciones EDS", href: "#proyectos" },
+            { label: "Comparador 3D BIM", href: "#comparador-3d" },
+            { label: "Calculadora de Costos", href: "#calculadora" },
+          ]}
           linkLabel="Ver Obras"
           linkHref="#proyectos"
           headline={["Arquitectura de Autor.", "Construcción en 3D."]}
@@ -57,6 +64,7 @@ export default function ArchitecturalHero() {
           blurb="Firma binacional en Colombia y Costa Rica. Modelado BIM de alta fidelidad, cálculo sismorresistente, licencias y ejecución ajustada de obras."
           accent="#dc2626"
           height="88vh"
+          imageBase="/hero/"
         />
 
         {/* Minimalist Architectural Ribbon (No bulky colorful cards) */}

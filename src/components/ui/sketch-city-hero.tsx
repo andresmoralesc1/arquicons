@@ -26,11 +26,16 @@ export interface SketchCityStat {
   label: string
 }
 
+export interface SketchCityMenuItem {
+  label: string
+  href: string
+}
+
 export interface SketchCityHeroProps {
   brand?: string
   /** The dropdown in the header and its entries. */
   menuLabel?: string
-  menuItems?: string[]
+  menuItems?: Array<string | SketchCityMenuItem>
   /** The plain link after the dotted divider. */
   linkLabel?: string
   linkHref?: string
@@ -53,13 +58,20 @@ export interface SketchCityHeroProps {
 const FONT_HREF =
   "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=Newsreader:opsz,wght@6..72,400&display=swap"
 
-const IMG_BASE = "https://kedhar-components.pages.dev/sketch-city-hero/"
+const IMG_BASE = "/hero/"
 
-const DEFAULT_MENU = ["Lisbon", "Kyoto", "Mexico City", "Istanbul", "Marrakech", "Prague"]
+const DEFAULT_MENU: SketchCityMenuItem[] = [
+  { label: "Residencial", href: "#sectores" },
+  { label: "Comercial", href: "#sectores" },
+  { label: "Industrial", href: "#sectores" },
+  { label: "Hoteles", href: "#sectores" },
+  { label: "Comparador 3D", href: "#comparador-3d" },
+  { label: "Calculadora", href: "#calculadora" },
+]
 const DEFAULT_STATS: SketchCityStat[] = [
-  { value: 18, label: "Cities" },
-  { value: 24, label: "Itineraries" },
-  { value: 5312, label: "places" },
+  { value: 18, label: "Años de trayectoria" },
+  { value: 120, label: "Obras ejecutadas" },
+  { value: 85000, label: "m² construidos" },
 ]
 
 // #region layout
@@ -75,8 +87,8 @@ export const STACK_BELOW = 720
  * is open sky, which is where the copy may sit.
  */
 export const SKY = [
-  649, 645, 655, 635, 646, 643, 633, 641, 650, 646, 648, 622, 650, 644, 638, 634, 623, 631, 599, 586, 574, 569, 551, 537,
-  493, 454, 450, 413, 402, 371, 341, 325, 305, 266, 235, 179, 205, 105, 12, 54, 124, 125, 71, 170, 107, 88, 83, 79,
+  621, 634, 647, 643, 548, 547, 555, 557, 563, 567, 557, 563, 609, 620, 631, 643, 573, 556, 557, 558, 560, 560, 544, 512,
+  494, 485, 459, 384, 376, 374, 274, 275, 178, 167, 160, 171, 78, 66, 54, 55, 81, 110, 161, 166, 190, 225, 211, 204,
 ]
 
 export interface Rect {
@@ -158,7 +170,7 @@ export function layerOffsets(px: number, py: number, scroll: number, t: number, 
 }
 // #endregion layout
 
-const fmt = (n: number) => n.toLocaleString("en-US")
+const fmt = (n: number) => n.toLocaleString("es-CO")
 
 const css = `
 .sch-root{--sch-paper:#faf3eb;--sch-bar:#ffffff;--sch-ink:#2b3033;--sch-soft:#4a4f52;--sch-line:rgba(43,48,51,.14);--sch-gutter:max(20px,6%,calc((100% - 1180px) / 2));container-type:size;container-name:sch;position:relative;width:100%;overflow:hidden;display:flex;flex-direction:column;background:var(--sch-paper);color:var(--sch-ink);font-family:'Newsreader',Georgia,'Times New Roman',serif;isolation:isolate}
@@ -222,10 +234,10 @@ const css = `
 function Mark() {
   return (
     <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
-      <path d="M4 9.5 11 7l10 3 7-2.5v15.5L21 25.5l-10-3L4 25z" />
-      <path d="M11 7v15.5M21 10v15.5" />
-      <path d="M16 19.5s-4-3.6-4-6.6a4 4 0 0 1 8 0c0 3-4 6.6-4 6.6z" fill="var(--sch-accent)" stroke="var(--sch-ink)" />
-      <circle cx="16" cy="12.9" r="1.2" fill="var(--sch-paper)" stroke="none" />
+      <path d="M5 26V12.5L16 5l11 7.5V26H5z" />
+      <path d="M16 5v21" strokeOpacity="0.35" />
+      <path d="M10.5 26v-7.5l5.5-3.8 5.5 3.8V26" fill="var(--sch-accent)" fillOpacity="0.16" stroke="var(--sch-accent)" />
+      <path d="M12.5 11.5 16 9l3.5 2.5" stroke="var(--sch-accent)" />
     </svg>
   )
 }
@@ -234,15 +246,15 @@ const prefersReduced = () =>
   typeof window !== "undefined" && !!window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
 export default function SketchCityHero({
-  brand = "Kedhar's Atlas",
-  menuLabel = "Cities",
+  brand = "ARQUICONS",
+  menuLabel = "Sectores",
   menuItems = DEFAULT_MENU,
-  linkLabel = "Field Notes",
-  linkHref = "#field-notes",
-  headline = ["For the unhurried.", "Travel off-script."],
+  linkLabel = "Ver Obras",
+  linkHref = "#proyectos",
+  headline = ["Arquitectura de Autor.", "Construcción en 3D."],
   stats = DEFAULT_STATS,
-  blurb = "Corners Kedhareswer would send a friend to, found before the crowds catch on. Hand-picked, zero filler. Scout's honour.",
-  accent = "#ee7454",
+  blurb = "Firma binacional en Colombia y Costa Rica. Modelado BIM de alta fidelidad, cálculo sismorresistente, licencias y ejecución ajustada de obras.",
+  accent = "#dc2626",
   height = "100svh",
   imageBase = IMG_BASE,
   fontHref = FONT_HREF,
@@ -262,9 +274,14 @@ export default function SketchCityHero({
   }, [box])
   const [open, setOpen] = React.useState<"" | "cities" | "menu">("")
 
-  const [saved, setSaved] = React.useState(false)
   const [counts, setCounts] = React.useState(() => stats.map((st) => (prefersReduced() ? st.value : 0)))
   const id = React.useId().replace(/:/g, "")
+
+  const normalizedMenu: SketchCityMenuItem[] = menuItems.map((item) =>
+    typeof item === "string"
+      ? { label: item, href: "#sectores" }
+      : item
+  )
 
   React.useEffect(() => {
     const root = rootRef.current
@@ -431,11 +448,11 @@ export default function SketchCityHero({
       <style>{css}</style>
 
       <header className="sch-bar">
-        <a className="sch-brand" href="#top" aria-label={brand + ", home"}>
+        <a className="sch-brand" href="#top" aria-label={brand + ", inicio"}>
           <Mark />
           <span>{brand}</span>
         </a>
-        <nav className="sch-nav" aria-label="Main">
+        <nav className="sch-nav" aria-label="Navegación principal">
           <div className="sch-drop" data-sch-pop="">
             <button
               type="button"
@@ -450,10 +467,10 @@ export default function SketchCityHero({
               </svg>
             </button>
             <div id={id + "-cities"} className="sch-panel" data-open={open === "cities"} role="menu" aria-hidden={open !== "cities"}>
-              {menuItems.map((m) => (
-                <a key={m} href={"#" + m.toLowerCase().replace(/\s+/g, "-")} role="menuitem" tabIndex={open === "cities" ? 0 : -1} onClick={() => setOpen("")}>
+              {normalizedMenu.map((m) => (
+                <a key={m.label} href={m.href} role="menuitem" tabIndex={open === "cities" ? 0 : -1} onClick={() => setOpen("")}>
                   <i />
-                  {m}
+                  {m.label}
                 </a>
               ))}
             </div>
@@ -464,22 +481,23 @@ export default function SketchCityHero({
           </a>
         </nav>
         <div className="sch-icons">
-          <button type="button" className="sch-icon" aria-label="Search">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              <circle cx="8.6" cy="8.6" r="5.6" />
-              <path d="m13 13 4.2 4.2" />
-            </svg>
-          </button>
-          <button type="button" className="sch-icon" aria-label="Saved places" aria-pressed={saved} onClick={() => setSaved(!saved)}>
+          <a href="#comparador-3d" className="sch-icon" aria-label="Comparador 3D BIM" title="Comparador 3D BIM">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
-              <path d="M10 16.6S3 12.4 3 7.6A3.6 3.6 0 0 1 10 6a3.6 3.6 0 0 1 7 1.6c0 4.8-7 9-7 9z" />
+              <path d="M10 2.5 17 6.5v7l-7 4-7-4v-7l7-4z" />
+              <path d="M3 6.5 10 10.5l7-4M10 10.5v7" />
             </svg>
-          </button>
+          </a>
+          <a href="#calculadora" className="sch-icon" aria-label="Calculadora de costos" title="Calculadora de costos">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="4" y="2.5" width="12" height="15" rx="2" />
+              <path d="M7 6.5h6M7 10.5h1M10 10.5h1M13 10.5h0M7 13.5h1M10 13.5h1M13 13.5h0" />
+            </svg>
+          </a>
           <div className="sch-menu" data-sch-pop="">
             <button
               type="button"
               className="sch-icon"
-              aria-label="Menu"
+              aria-label="Menú"
               aria-expanded={open === "menu"}
               aria-controls={id + "-menu"}
               onClick={() => setOpen(open === "menu" ? "" : "menu")}
@@ -489,15 +507,18 @@ export default function SketchCityHero({
               </svg>
             </button>
             <div id={id + "-menu"} className="sch-panel" data-open={open === "menu"} role="menu" aria-hidden={open !== "menu"}>
-              {menuItems.slice(0, 4).map((m) => (
-                <a key={m} href={"#" + m.toLowerCase().replace(/\s+/g, "-")} role="menuitem" tabIndex={open === "menu" ? 0 : -1} onClick={() => setOpen("")}>
+              {normalizedMenu.slice(0, 4).map((m) => (
+                <a key={m.label} href={m.href} role="menuitem" tabIndex={open === "menu" ? 0 : -1} onClick={() => setOpen("")}>
                   <i />
-                  {m}
+                  {m.label}
                 </a>
               ))}
               <hr />
               <a href={linkHref} role="menuitem" tabIndex={open === "menu" ? 0 : -1} onClick={() => setOpen("")}>
                 {linkLabel}
+              </a>
+              <a href="#cotizar" role="menuitem" tabIndex={open === "menu" ? 0 : -1} onClick={() => setOpen("")}>
+                Cotizar Proyecto
               </a>
             </div>
           </div>
