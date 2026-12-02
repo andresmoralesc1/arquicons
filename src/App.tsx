@@ -1,4 +1,3 @@
-import StickyNavbar from "@/components/StickyNavbar"
 import ArchitecturalHero from "@/components/ArchitecturalHero"
 import PillarsSection from "@/components/PillarsSection"
 import RenderVsRealSlider from "@/components/RenderVsRealSlider"
@@ -14,9 +13,6 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp"
 export default function App() {
   return (
     <div className="min-h-screen bg-[#faf3eb] text-[#2b3033] flex flex-col font-sans selection:bg-red-500 selection:text-white relative">
-      {/* Sticky Header with Backdrop Blur on Scroll */}
-      <StickyNavbar />
-
       {/* Hero Section inspired by SketchCityHero & localized for Architecture */}
       <ArchitecturalHero />
 
