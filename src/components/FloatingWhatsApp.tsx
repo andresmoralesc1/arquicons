@@ -116,7 +116,7 @@ export default function FloatingWhatsApp() {
                   className="w-full text-left p-2.5 bg-[#faf3eb] hover:bg-white text-xs text-neutral-800 border border-stone-200 transition-colors flex items-center justify-between group"
                 >
                   <span className="line-clamp-1 font-light">{preset}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-red-600 flex-shrink-0 transition-colors" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-red-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 flex-shrink-0 transition-all duration-200" />
                 </button>
               ))}
             </div>
@@ -150,7 +150,7 @@ export default function FloatingWhatsApp() {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="group relative flex items-center gap-2.5 px-4 py-3 bg-white hover:bg-[#faf3eb] text-neutral-900 border border-stone-300 shadow-xl transition-all duration-200 text-xs font-mono tracking-wider uppercase active:scale-98"
+        className="group relative flex items-center gap-2.5 px-4 py-3 bg-white hover:bg-[#faf3eb] text-neutral-900 border border-stone-300 shadow-xl hover:-translate-y-0.5 active:scale-95 transition-all duration-200 text-xs font-mono tracking-wider uppercase"
         aria-label="Abrir WhatsApp"
       >
         <span className="relative flex h-2 w-2">

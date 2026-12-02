@@ -116,10 +116,10 @@ export default function RenderVsRealSlider() {
                   setActiveProjectIdx(idx)
                   setSliderPosition(50)
                 }}
-                className={`px-4 py-2 rounded-lg transition-all border ${
+                className={`px-4 py-2 rounded-lg transition-all border active:scale-95 ${
                   activeProjectIdx === idx
                     ? "bg-white text-neutral-900 border-stone-200 shadow-xs font-medium"
-                    : "border-transparent text-neutral-500 hover:text-neutral-900"
+                    : "border-transparent text-neutral-500 hover:bg-white/60 hover:text-neutral-900"
                 }`}
               >
                 0{idx + 1}. {comp.title}
@@ -192,7 +192,7 @@ export default function RenderVsRealSlider() {
                     setSliderPosition((prev) => Math.min(95, prev + (e.shiftKey ? 10 : 2)))
                   }
                 }}
-                className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white text-neutral-900 border border-stone-200 shadow-lg flex items-center justify-center font-mono text-[10px] pointer-events-auto hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-red-500 transition-all cursor-grab active:cursor-grabbing"
+                className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white text-neutral-900 border border-stone-200 shadow-lg flex items-center justify-center font-mono text-xs pointer-events-auto hover:scale-110 active:scale-95 focus:outline-none focus:ring-2 focus:ring-red-500 transition-all cursor-grab active:cursor-grabbing ${isDragging ? "scale-110 ring-4 ring-red-600/20 border-red-500" : ""}`}
               >
                 ↔
               </div>
@@ -206,7 +206,7 @@ export default function RenderVsRealSlider() {
           </div>
 
           {/* Minimalist Editorial Description */}
-          <div className="flex flex-col sm:flex-row items-baseline justify-between gap-4 pt-2">
+          <div key={activeProject.id} className="arq-fade-up flex flex-col sm:flex-row items-baseline justify-between gap-4 pt-2">
             <div className="space-y-1">
               <div className="flex items-center gap-2 text-xs font-mono text-neutral-500">
                 <Eye className="w-3.5 h-3.5 text-red-600" />
@@ -219,10 +219,10 @@ export default function RenderVsRealSlider() {
 
             <a
               href="#cotizar"
-              className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-neutral-900 hover:text-red-600 transition-colors"
+              className="group inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-neutral-900 hover:text-red-600 transition-colors"
             >
               <span>Consultar Proyecto Similar</span>
-              <ArrowRight className="w-3 h-3 text-red-600" />
+              <ArrowRight className="w-3 h-3 text-red-600 transition-transform duration-200 group-hover:translate-x-1" />
             </a>
           </div>
         </div>

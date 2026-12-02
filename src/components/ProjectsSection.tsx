@@ -51,16 +51,16 @@ export default function ProjectsSection() {
             <div
               key={project.id}
               onClick={() => setSelectedProject(project)}
-              className="group cursor-pointer space-y-4"
+              className="group cursor-pointer space-y-4 transition-transform duration-300 hover:-translate-y-1"
             >
-              <div className="relative aspect-[16/11] overflow-hidden rounded-xl bg-[#faf3eb] border border-stone-200/70">
+              <div className="relative aspect-[16/11] overflow-hidden rounded-xl bg-[#faf3eb] border border-stone-200/70 shadow-xs group-hover:shadow-md transition-shadow duration-300">
                 <img
                   src={project.image}
                   alt={project.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
                 <div className="absolute top-4 left-4 z-10">
-                  <span className="px-2.5 py-1 rounded bg-white/90 backdrop-blur-sm text-neutral-900 text-[11px] font-mono border border-stone-200/80">
+                  <span className="px-2.5 py-1 rounded bg-white/90 backdrop-blur-sm text-neutral-900 text-[11px] font-mono border border-stone-200/80 transition-colors duration-200 group-hover:border-red-600/50">
                     0{idx + 1} / {project.category}
                   </span>
                 </div>
@@ -73,7 +73,7 @@ export default function ProjectsSection() {
                 </div>
                 <h3 className="text-lg font-medium text-neutral-900 group-hover:text-red-600 transition-colors flex items-center justify-between">
                   <span>{project.title}</span>
-                  <ArrowUpRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <ArrowUpRight className="w-4 h-4 opacity-0 -translate-x-1 translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-200" />
                 </h3>
               </div>
             </div>
@@ -83,9 +83,12 @@ export default function ProjectsSection() {
 
       {/* Minimalist Detail Modal */}
       {selectedProject && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/40 backdrop-blur-md animate-in fade-in duration-200">
+        <div
+          onClick={() => setSelectedProject(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/40 backdrop-blur-md"
+        >
           <div
-            className="relative w-full max-w-2xl bg-white text-neutral-900 rounded-2xl p-6 sm:p-8 border border-stone-200 shadow-2xl max-h-[90vh] overflow-y-auto space-y-6"
+            className="arq-pop relative w-full max-w-2xl bg-white text-neutral-900 rounded-2xl p-6 sm:p-8 border border-stone-200 shadow-2xl max-h-[90vh] overflow-y-auto space-y-6"
             onClick={(e) => e.stopPropagation()}
           >
             <button

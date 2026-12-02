@@ -53,7 +53,7 @@ export default function ServicesSection() {
           </div>
 
           {/* Details */}
-          <div className="lg:col-span-5 space-y-8">
+          <div key={activeService.id} className="arq-fade-up lg:col-span-5 space-y-8">
             <div className="space-y-3">
               <span className="text-xs font-mono text-red-600 uppercase tracking-widest block">
                 {activeService.subtitle}
@@ -69,7 +69,7 @@ export default function ServicesSection() {
             {/* Metric in large architectural scale */}
             <div className="border-y border-stone-200/80 py-4 flex items-baseline justify-between">
               <span className="text-xs font-mono text-neutral-500 uppercase">{activeService.stats.label}</span>
-              <span className="text-2xl font-mono font-light text-neutral-900">
+              <span className="text-2xl font-mono font-light text-neutral-900 tabular-nums">
                 {activeService.stats.value}
               </span>
             </div>
@@ -77,8 +77,8 @@ export default function ServicesSection() {
             {/* Scope / Specifications list */}
             <ul className="space-y-2 text-xs font-mono text-neutral-600">
               {activeService.features.map((feature, i) => (
-                <li key={i} className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-600" />
+                <li key={i} className="group flex items-center gap-2 transition-transform duration-200 hover:translate-x-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-600 transition-transform duration-200 group-hover:scale-125" />
                   <span>{feature}</span>
                 </li>
               ))}
@@ -87,10 +87,10 @@ export default function ServicesSection() {
             <div className="pt-2">
               <a
                 href="#cotizar"
-                className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-neutral-900 hover:text-red-600 transition-colors border-b border-neutral-900 hover:border-red-600 pb-1"
+                className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-neutral-900 hover:text-red-600 transition-colors border-b border-neutral-900 hover:border-red-600 pb-1"
               >
                 <span>Solicitar Asesoría en {activeService.title.split(" ")[1]}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
               </a>
             </div>
           </div>

@@ -23,18 +23,19 @@ export default function PillarsSection() {
         {/* Minimalist Editorial Grid - No bulky cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 pt-8 border-t border-stone-200/80">
           {PILLARS.map((pillar, idx) => (
-            <div key={pillar.id} className="group space-y-4">
-              <div className="flex items-baseline justify-between border-b border-stone-200/70 pb-3">
-                <span className="text-2xl font-mono font-light text-neutral-400 group-hover:text-red-600 transition-colors">
+            <div key={pillar.id} className="group space-y-4 transition-transform duration-300 hover:-translate-y-1">
+              <div className="relative flex items-baseline justify-between border-b border-stone-200/70 pb-3">
+                <span className="text-2xl font-mono font-light text-neutral-400 group-hover:text-red-600 group-hover:scale-105 transition-all duration-300 origin-left">
                   0{idx + 1}
                 </span>
-                <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 group-hover:text-neutral-700 transition-colors">
                   {pillar.subtitle.split(" ")[0]}
                 </span>
+                <span className="absolute bottom-0 left-0 h-[1.5px] w-0 bg-red-600 transition-all duration-300 group-hover:w-full" />
               </div>
 
               <div>
-                <h3 className="text-base font-medium text-neutral-900 tracking-tight">
+                <h3 className="text-base font-medium text-neutral-900 tracking-tight group-hover:text-red-600 transition-colors duration-200">
                   {pillar.title}
                 </h3>
                 <p className="text-xs text-neutral-500 leading-relaxed mt-2 font-light">

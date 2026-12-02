@@ -180,13 +180,14 @@ export default function BudgetCalculator() {
                     key={s.id}
                     type="button"
                     onClick={() => setSelectedSector(s.id)}
-                    className={`p-3 rounded-lg text-left transition-all border text-xs ${
+                    className={`p-3 rounded-lg text-left transition-all duration-200 border text-xs active:scale-[0.98] flex items-center justify-between gap-2 ${
                       selectedSector === s.id
                         ? "border-red-600 bg-white font-medium text-neutral-900 shadow-xs"
                         : "border-stone-200/70 bg-white/70 text-neutral-600 hover:bg-white hover:text-neutral-900"
                     }`}
                   >
                     <span className="block font-medium">{s.name}</span>
+                    {selectedSector === s.id && <span className="w-1.5 h-1.5 rounded-full bg-red-600 shrink-0" />}
                   </button>
                 ))}
               </div>
@@ -224,13 +225,14 @@ export default function BudgetCalculator() {
                     key={t.id}
                     type="button"
                     onClick={() => setFinishTier(t.id)}
-                    className={`p-3 rounded-lg text-left transition-all border text-xs ${
+                    className={`p-3 rounded-lg text-left transition-all duration-200 border text-xs active:scale-[0.98] flex items-center justify-between gap-1.5 ${
                       finishTier === t.id
                         ? "border-red-600 bg-white font-medium text-neutral-900 shadow-xs"
                         : "border-stone-200/70 bg-white/70 text-neutral-600 hover:bg-white hover:text-neutral-900"
                     }`}
                   >
                     <span className="block font-medium">{t.name}</span>
+                    {finishTier === t.id && <span className="w-1.5 h-1.5 rounded-full bg-red-600 shrink-0" />}
                   </button>
                 ))}
               </div>
@@ -271,16 +273,16 @@ export default function BudgetCalculator() {
                 href={waUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-mono uppercase tracking-wider font-medium transition-all"
+                className="group flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-mono uppercase tracking-wider font-medium transition-all active:scale-[0.98]"
               >
                 <span>Validar por WhatsApp</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
               </a>
 
               <button
                 type="button"
                 onClick={() => setShowPdfModal(true)}
-                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-[#faf3eb] hover:bg-white border border-stone-200 text-neutral-800 text-xs font-mono uppercase tracking-wider transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-[#faf3eb] hover:bg-white border border-stone-200 text-neutral-800 text-xs font-mono uppercase tracking-wider transition-all active:scale-[0.98]"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Ficha PDF</span>

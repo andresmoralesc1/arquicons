@@ -113,10 +113,10 @@ export default function LocationsSection() {
                   href={loc.whatsappLink}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-neutral-900 hover:text-red-600 transition-colors border-b border-neutral-900 hover:border-red-600 pb-1"
+                  className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-neutral-900 hover:text-red-600 transition-colors border-b border-neutral-900 hover:border-red-600 pb-1"
                 >
                   <span>Abrir Canal WhatsApp {loc.country}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
               </div>
             </div>

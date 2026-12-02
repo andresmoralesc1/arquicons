@@ -70,8 +70,8 @@ export default function ArchitecturalHero() {
         {/* Minimalist Architectural Ribbon (No bulky colorful cards) */}
         <div className="max-w-6xl mx-auto px-4 -mt-8 sm:-mt-10 relative z-20">
           <div className="bg-white/95 backdrop-blur-md px-6 sm:px-8 py-5 rounded-2xl border border-stone-200/80 shadow-xl shadow-stone-900/5 grid grid-cols-1 md:grid-cols-4 gap-6 items-center">
-            <div className="space-y-0.5">
-              <span className="text-[11px] font-mono text-red-600 font-semibold uppercase tracking-wider">
+            <div className="group space-y-0.5 transition-transform duration-200 hover:-translate-y-0.5">
+              <span className="text-[11px] font-mono text-red-600 font-semibold uppercase tracking-wider inline-block transition-transform duration-200 group-hover:translate-x-0.5">
                 01 / BIM 3D
               </span>
               <h4 className="font-medium text-neutral-900 text-sm">
@@ -80,8 +80,8 @@ export default function ArchitecturalHero() {
               <p className="text-xs text-neutral-500">Cálculo exacto de materiales previo a obra.</p>
             </div>
 
-            <div className="space-y-0.5">
-              <span className="text-[11px] font-mono text-red-600 font-semibold uppercase tracking-wider">
+            <div className="group space-y-0.5 transition-transform duration-200 hover:-translate-y-0.5">
+              <span className="text-[11px] font-mono text-red-600 font-semibold uppercase tracking-wider inline-block transition-transform duration-200 group-hover:translate-x-0.5">
                 02 / Seguridad
               </span>
               <h4 className="font-medium text-neutral-900 text-sm">
@@ -90,8 +90,8 @@ export default function ArchitecturalHero() {
               <p className="text-xs text-neutral-500">Mitigación estricta y supervisión técnica.</p>
             </div>
 
-            <div className="space-y-0.5">
-              <span className="text-[11px] font-mono text-red-600 font-semibold uppercase tracking-wider">
+            <div className="group space-y-0.5 transition-transform duration-200 hover:-translate-y-0.5">
+              <span className="text-[11px] font-mono text-red-600 font-semibold uppercase tracking-wider inline-block transition-transform duration-200 group-hover:translate-x-0.5">
                 03 / Legalidad
               </span>
               <h4 className="font-medium text-neutral-900 text-sm">
@@ -103,10 +103,10 @@ export default function ArchitecturalHero() {
             <div className="pt-2 md:pt-0">
               <a
                 href="#cotizar"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-mono font-medium tracking-wider uppercase transition-all shadow-sm"
+                className="group w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-mono font-medium tracking-wider uppercase transition-all shadow-sm hover:shadow-md active:scale-[0.98]"
               >
                 <span>Cotizar Proyecto</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
               </a>
             </div>
           </div>

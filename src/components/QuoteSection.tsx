@@ -61,10 +61,10 @@ export default function QuoteSection() {
                 href={waDirectUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-neutral-900 hover:text-red-600 transition-colors border-b border-neutral-900 hover:border-red-600 pb-1"
+                className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-neutral-900 hover:text-red-600 transition-colors border-b border-neutral-900 hover:border-red-600 pb-1"
               >
                 <span>Atención Inmediata por WhatsApp</span>
-                <ArrowRight className="w-3.5 h-3.5 text-red-600" />
+                <ArrowRight className="w-3.5 h-3.5 text-red-600 transition-transform duration-200 group-hover:translate-x-1" />
               </a>
             </div>
           </div>
@@ -221,10 +221,10 @@ export default function QuoteSection() {
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-mono uppercase tracking-widest font-medium transition-all"
+                    className="group w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-mono uppercase tracking-widest font-medium transition-all shadow-sm hover:shadow-md active:scale-[0.99]"
                   >
                     <span>Enviar Solicitud a Ingeniería</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                   </button>
                 </div>
               </form>
