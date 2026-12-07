@@ -29,6 +29,7 @@ export interface SketchCityStat {
 export interface SketchCityMenuItem {
   label: string
   href: string
+  onSelect?: () => void
 }
 
 export interface SketchCityHeroProps {
@@ -468,7 +469,16 @@ export default function SketchCityHero({
             </button>
             <div id={id + "-cities"} className="sch-panel" data-open={open === "cities"} role="menu" aria-hidden={open !== "cities"}>
               {normalizedMenu.map((m) => (
-                <a key={m.label} href={m.href} role="menuitem" tabIndex={open === "cities" ? 0 : -1} onClick={() => setOpen("")}>
+                <a
+                  key={m.label}
+                  href={m.href}
+                  role="menuitem"
+                  tabIndex={open === "cities" ? 0 : -1}
+                  onClick={() => {
+                    m.onSelect?.()
+                    setOpen("")
+                  }}
+                >
                   <i />
                   {m.label}
                 </a>
@@ -508,7 +518,16 @@ export default function SketchCityHero({
             </button>
             <div id={id + "-menu"} className="sch-panel" data-open={open === "menu"} role="menu" aria-hidden={open !== "menu"}>
               {normalizedMenu.slice(0, 4).map((m) => (
-                <a key={m.label} href={m.href} role="menuitem" tabIndex={open === "menu" ? 0 : -1} onClick={() => setOpen("")}>
+                <a
+                  key={m.label}
+                  href={m.href}
+                  role="menuitem"
+                  tabIndex={open === "menu" ? 0 : -1}
+                  onClick={() => {
+                    m.onSelect?.()
+                    setOpen("")
+                  }}
+                >
                   <i />
                   {m.label}
                 </a>

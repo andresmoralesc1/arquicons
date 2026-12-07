@@ -214,6 +214,19 @@ export const PROJECTS: Project[] = [
     description: 'Vivienda unifamiliar de autor con piscina desbordante, ventilación cruzada natural y modelado 3D de alta fidelidad.',
     tags: ['Unifamiliar', 'Piscina', 'Acabados Premium'],
   },
+  {
+    id: 'centro-empresarial-130',
+    title: 'Centro Empresarial Plaza 130',
+    category: 'Comercial',
+    location: 'Sector Suba - Calle 130',
+    city: 'Bogotá D.C.',
+    country: 'Colombia',
+    area: '3,400 m²',
+    year: '2024',
+    image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
+    description: 'Plantas corporativas flexibles con fachada termoacústica, cableado estructurado de alta densidad y lobby de doble altura.',
+    tags: ['Oficinas', 'Diseño BIM 3D', 'Comercial'],
+  },
 ]
 
 export const LOCATIONS = [
@@ -225,6 +238,7 @@ export const LOCATIONS = [
     landmark: 'C.C. Plaza Aventura',
     city: 'Bogotá D.C., Colombia',
     phone: '(601) 549 9263 / 535 4208',
+    telHref: 'tel:+576015499263',
     whatsapp: '+57 317 078 4736',
     whatsappLink: 'https://wa.me/573170784736?text=Hola%20Arquicons,%20quisiera%20cotizar%20un%20proyecto%20de%20construcción%20en%20Colombia.',
     hours: 'Lunes a Viernes: 8:00 AM - 5:00 PM | Sábados: 7:00 AM - 12:00 PM',
@@ -238,6 +252,7 @@ export const LOCATIONS = [
     landmark: 'San Rafael de Escazú',
     city: 'San José, Costa Rica',
     phone: '+506 715 156 05',
+    telHref: 'tel:+50671515605',
     whatsapp: '+506 715 156 05',
     whatsappLink: 'https://wa.me/50671515605?text=Hola%20Arquicons,%20quisiera%20información%20sobre%20proyectos%20en%20Costa%20Rica.',
     hours: 'Lunes a Viernes: 8:00 AM - 5:00 PM',

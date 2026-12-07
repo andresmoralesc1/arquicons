@@ -1,8 +1,6 @@
-// StickyNavbar with always‑rendered sticky bar, accessibility, scroll‑spy and binational label
 import * as React from "react"
 import { Menu, X, ArrowRight } from "lucide-react"
 
-// Sections used for navigation and scroll‑spy
 const SECTIONS = [
   { id: "pilares", label: "Pilares" },
   { id: "comparador-3d", label: "BIM 3D" },
@@ -18,17 +16,18 @@ export default function StickyNavbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
   const [active, setActive] = React.useState<string>(SECTIONS[0].id)
 
-  // Show sticky bar after scroll threshold and update active section (scroll‑spy)
   React.useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 120)
-      // Determine which section is closest to top of viewport
-      const nearest = SECTIONS.reduce((best, sec) => {
-        const el = document.getElementById(sec.id)
-        if (!el) return best
-        const top = Math.abs(el.getBoundingClientRect().top)
-        return top < best.top ? { id: sec.id, top } : best
-      }, { id: SECTIONS[0].id, top: Infinity })
+      setScrolled(window.scrollY > 140)
+      const nearest = SECTIONS.reduce(
+        (best, sec) => {
+          const el = document.getElementById(sec.id)
+          if (!el) return best
+          const top = Math.abs(el.getBoundingClientRect().top - 96)
+          return top < best.top ? { id: sec.id, top } : best
+        },
+        { id: SECTIONS[0].id, top: Infinity },
+      )
       setActive(nearest.id)
     }
     window.addEventListener("scroll", handleScroll, { passive: true })
@@ -36,25 +35,31 @@ export default function StickyNavbar() {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  // Close mobile menu on Escape key or when scrolling
   React.useEffect(() => {
+    if (!mobileMenuOpen) return
     const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && mobileMenuOpen) setMobileMenuOpen(false)
+      if (e.key === "Escape") setMobileMenuOpen(false)
     }
-    const handleScrollClose = () => mobileMenuOpen && setMobileMenuOpen(false)
+    const handleScrollClose = () => setMobileMenuOpen(false)
     window.addEventListener("keydown", handleEsc)
-    window.addEventListener("scroll", handleScrollClose)
+    window.addEventListener("scroll", handleScrollClose, { passive: true })
     return () => {
       window.removeEventListener("keydown", handleEsc)
       window.removeEventListener("scroll", handleScrollClose)
     }
   }, [mobileMenuOpen])
 
-  const navLinks = SECTIONS.map(sec => (
+  const navLinks = SECTIONS.map((sec) => (
     <a
       key={sec.id}
       href={`#${sec.id}`}
-      className={`hover:text-neutral-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${active === sec.id ? "text-neutral-950 font-semibold" : "text-neutral-500"}`}
+      onClick={() => setMobileMenuOpen(false)}
+      aria-current={active === sec.id ? "location" : undefined}
+      className={`whitespace-nowrap shrink-0 py-1 transition-colors border-b-2 ${
+        active === sec.id
+          ? "text-neutral-950 font-semibold border-red-600"
+          : "text-neutral-600 hover:text-neutral-950 border-transparent"
+      }`}
     >
       {sec.label}
     </a>
@@ -62,68 +67,68 @@ export default function StickyNavbar() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-40 transition-opacity duration-300 ${scrolled ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`}
+      className={`fixed top-0 inset-x-0 z-40 print:hidden transition-all duration-300 ${
+        scrolled
+          ? "opacity-100 translate-y-0 pointer-events-auto"
+          : "opacity-0 -translate-y-3 pointer-events-none"
+      }`}
       aria-label="Navegación principal de Arquicons"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-3">
-        <div className="flex items-center justify-between px-6 py-2.5 rounded-full bg-white/90 backdrop-blur-md border border-stone-200/80 shadow-lg shadow-stone-900/5 transition-all">
-          {/* Brand */}
-          <a href="#" className="flex items-center gap-2" aria-label="Inicio">
-            <div className="w-6 h-6 rounded bg-[#faf3eb] border border-stone-200 flex items-center justify-center text-neutral-900 font-mono font-bold text-xs">
-              A
-            </div>
-            <span className="font-mono font-medium tracking-wider text-xs text-neutral-900">
-              ARQUICONS
-            </span>
+        <div className="flex items-center justify-between gap-8 px-5 py-2.5 rounded-xl bg-white/95 backdrop-blur-md border border-stone-200 shadow-lg shadow-stone-900/5">
+          {/* Zone 1: Brand */}
+          <a
+            href="#top"
+            className="font-mono font-semibold tracking-wider text-sm text-neutral-900 whitespace-nowrap shrink-0 hover:text-red-600 transition-colors"
+            aria-label="ARQUICONS, volver al inicio"
+          >
+            ARQUICONS
           </a>
 
-          {/* Binational label */}
-          <span className="hidden sm:inline font-mono text-xs text-neutral-500 uppercase tracking-widest">
-            COL 🇨🇴 • CRI 🇨🇷
-          </span>
-
-          {/* Desktop navigation */}
-          <nav className="hidden lg:flex items-center gap-5 text-xs font-mono" role="navigation" aria-label="Secciones principales">
+          {/* Zone 2: Desktop navigation */}
+          <nav
+            className="hidden lg:flex items-center gap-6 text-xs font-mono"
+            aria-label="Secciones principales"
+          >
             {navLinks}
           </nav>
 
-          {/* CTA */}
-          <div className="hidden sm:flex items-center gap-3">
+          {/* Zone 3: Single primary action + Mobile toggle */}
+          <div className="flex items-center gap-2 shrink-0">
             <a
               href="#cotizar"
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-mono uppercase tracking-wider transition-all hover:scale-105"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-mono uppercase tracking-wider font-medium whitespace-nowrap shrink-0 transition-colors"
             >
               <span>Cotizar Obra</span>
-              <ArrowRight className="w-3 h-3" />
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
-          </div>
 
-          {/* Mobile toggle */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-1.5 text-neutral-700"
-            aria-label="Menú"
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-nav"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="lg:hidden min-w-10 min-h-10 flex items-center justify-center rounded-lg text-neutral-800 hover:bg-[#faf3eb] transition-colors"
+              aria-label={mobileMenuOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile dropdown */}
         {mobileMenuOpen && (
           <div
             id="mobile-nav"
-            className="lg:hidden mt-2 p-5 rounded-2xl bg-white/95 backdrop-blur-md border border-stone-200 shadow-xl font-mono text-xs animate-in slide-in-from-top-2"
+            className="lg:hidden mt-2 p-5 rounded-xl bg-white/98 backdrop-blur-md border border-stone-200 shadow-xl font-mono text-xs"
           >
-            <nav className="flex flex-col gap-3" role="navigation" aria-label="Menú móvil">
+            <nav className="flex flex-col gap-3" aria-label="Menú móvil">
               {navLinks}
-              <div className="pt-2 border-t border-stone-200">
+              <div className="pt-3 border-t border-stone-200">
                 <a
                   href="#cotizar"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block text-center py-2.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold"
+                  className="block text-center py-2.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold uppercase tracking-wider"
                 >
                   Cotizar Proyecto
                 </a>
