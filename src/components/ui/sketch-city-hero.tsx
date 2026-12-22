@@ -34,6 +34,10 @@ export interface SketchCityMenuItem {
 
 export interface SketchCityHeroProps {
   brand?: string
+  /** Optional corporate logo image displayed in the header bar. */
+  logoSrc?: string
+  /** Accessible alt text for the logo image. */
+  logoAlt?: string
   /** The dropdown in the header and its entries. */
   menuLabel?: string
   menuItems?: Array<string | SketchCityMenuItem>
@@ -182,6 +186,7 @@ const css = `
 .sch-bar{position:relative;z-index:20;flex:none;height:80px;display:flex;align-items:center;gap:16px;padding:0 var(--sch-gutter);background:var(--sch-bar);box-shadow:0 1px 0 var(--sch-line),0 8px 18px -14px rgba(0,0,0,.28);font-family:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif}
 .sch-brand{display:flex;align-items:center;gap:9px;font-family:'Newsreader',Georgia,serif;font-size:25px;line-height:1;letter-spacing:-.01em;white-space:nowrap}
 .sch-brand svg{width:30px;height:30px;flex:none}
+.sch-brand img{height:48px;width:auto;max-width:190px;object-fit:contain}
 .sch-nav{display:flex;align-items:center;margin-left:clamp(28px,6%,76px);font-size:15px;font-weight:500;letter-spacing:.005em}
 .sch-drop{position:relative}
 .sch-navbtn{display:flex;align-items:center;gap:10px;height:40px;padding:0 4px;border-radius:8px}
@@ -228,7 +233,7 @@ const css = `
 .sch-val{justify-self:start}
 .sch-fade{animation:sch-up .9s cubic-bezier(.2,.75,.15,1) both}
 @keyframes sch-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-@container sch (max-width: 719px){.sch-bar{height:64px}.sch-nav{display:none}.sch-brand{font-size:22px}.sch-stage{position:relative;inset:auto;flex:1;min-height:240px;order:2}.sch-copy{padding-top:36px;padding-bottom:24px}}
+@container sch (max-width: 719px){.sch-bar{height:64px}.sch-nav{display:none}.sch-brand{font-size:22px}.sch-brand img{height:38px;max-width:150px}.sch-stage{position:relative;inset:auto;flex:1;min-height:240px;order:2}.sch-copy{padding-top:36px;padding-bottom:24px}}
 @media (prefers-reduced-motion:reduce){.sch-word,.sch-fade,.sch-layer img{animation:none!important}.sch-layer img{-webkit-mask-image:none;mask-image:none}.sch-panel,.sch-navbtn svg{transition:none}}
 `
 
@@ -248,6 +253,8 @@ const prefersReduced = () =>
 
 export default function SketchCityHero({
   brand = "ARQUICONS",
+  logoSrc,
+  logoAlt,
   menuLabel = "Sectores",
   menuItems = DEFAULT_MENU,
   linkLabel = "Ver Obras",
@@ -450,8 +457,14 @@ export default function SketchCityHero({
 
       <header className="sch-bar">
         <a className="sch-brand" href="#top" aria-label={brand + ", inicio"}>
-          <Mark />
-          <span>{brand}</span>
+          {logoSrc ? (
+            <img src={logoSrc} alt={logoAlt ?? brand} />
+          ) : (
+            <>
+              <Mark />
+              <span>{brand}</span>
+            </>
+          )}
         </a>
         <nav className="sch-nav" aria-label="Navegación principal">
           <div className="sch-drop" data-sch-pop="">

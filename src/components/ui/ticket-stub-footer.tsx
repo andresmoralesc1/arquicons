@@ -256,6 +256,13 @@ export type TicketStubFooterProps = {
   serifWeight?: number
   /** Halftone foot on the wordmark, plus the pointer lens. false prints it solid. */
   halftone?: boolean
+  /** Minimalist monochrome mode without the orange ticket slab or punchable stub. */
+  minimal?: boolean
+  /** Optional localized studio locations displayed cleanly above the wordmark in minimal mode. */
+  offices?: Array<{ label: string; detail: string }>
+  /** Optional corporate logo image rendered on a high-contrast light plate in minimal mode. */
+  logoSrc?: string
+  logoAlt?: string
   className?: string
 }
 
@@ -386,6 +393,15 @@ const CSS =
   ".tsf-top{grid-column:7;justify-self:center;width:16px;height:16px;display:grid;place-items:center;color:var(--tsf-accent);transition:transform .6s cubic-bezier(.3,1.5,.4,1)}" +
   ".tsf-top svg{width:14px;height:14px;max-width:none}" +
   ".tsf-top:hover{transform:rotate(-90deg) scale(1.25)}" +
+  ".tsf-min-band{grid-column:2/7;grid-row:4;position:relative;z-index:1;display:flex;flex-direction:column;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}" +
+  ".tsf-min-offices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:16px 32px;padding:clamp(14px,1.8cqw,22px) clamp(8px,1.5cqw,20px);border-bottom:1px solid var(--line);font-family:var(--tsf-mono);font-size:clamp(11px,.98cqw,12.5px);color:var(--tsf-muted)}" +
+  ".tsf-min-offices[data-has-logo=true]{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr)}" +
+  ".tsf-min-logo{display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;border-radius:8px;background:#faf3eb;width:fit-content}" +
+  ".tsf-min-logo img{height:38px;width:auto;max-width:140px;object-fit:contain;display:block}" +
+  ".tsf-min-office{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}" +
+  ".tsf-min-office strong{font-weight:500;color:var(--tsf-ink);letter-spacing:.04em;text-transform:uppercase}" +
+  ".tsf-min-word{position:relative;cursor:crosshair;touch-action:pan-y;padding-top:clamp(10px,1.4cqw,18px)}" +
+  ".tsf-min-word .tsf-word{border-top:0}" +
   "@keyframes tsf-blink{50%{opacity:0}}" +
   "@keyframes tsf-march{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:-200% 0;mask-position:-200% 0}}" +
   "@keyframes tsf-ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.9);opacity:0}}" +
@@ -393,7 +409,8 @@ const CSS =
   "@container (max-width: 860px){" +
   ".tsf-grid{grid-template-columns:var(--rail) minmax(0,1fr) var(--rail);grid-template-rows:none;row-gap:0;padding-top:20px}" +
   ".tsf-vl,.tsf-hl{display:none}" +
-  ".tsf-nav,.tsf-hero,.tsf-side,.tsf-ticket{grid-column:2;grid-row:auto}" +
+  ".tsf-nav,.tsf-hero,.tsf-side,.tsf-ticket,.tsf-min-band{grid-column:2;grid-row:auto}" +
+  ".tsf-min-offices,.tsf-min-offices[data-has-logo=true]{grid-template-columns:1fr;gap:12px;padding:14px 4px}" +
   ".tsf-nav{overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}" +
   ".tsf-nav ol{display:flex}" +
   ".tsf-nav li{border-bottom:0;border-right:1px solid var(--line);flex:none}" +
@@ -957,6 +974,10 @@ export default function TicketStubFooter({
   fontMono = MONO,
   serifWeight = 500,
   halftone = true,
+  minimal = false,
+  offices,
+  logoSrc,
+  logoAlt,
   className = "",
 }: TicketStubFooterProps) {
   const rootRef = React.useRef<HTMLElement>(null)
@@ -1162,54 +1183,86 @@ export default function TicketStubFooter({
           </div>
         </div>
 
-        <div className="tsf-ticket">
-          <button
-            type="button"
-            className="tsf-stub"
-            style={{ clipPath: stubClip }}
-            onClick={dispatch}
-            aria-label={stubAriaLabel ?? "Punch the stub (" + formatCount(total) + ")"}
-          >
-            <Mark style={{ transform: "rotate(" + punch * 90 + "deg)" }} />
-            <span className="tsf-stub-tip" aria-hidden="true">
-              {stubTip}
-            </span>
-          </button>
-          <div className="tsf-main" style={{ clipPath: mainClip }}>
-            <div className="tsf-stats">
-              <button type="button" className="tsf-status" aria-pressed={active} onClick={toggle}>
-                <span className="tsf-stat-v">
-                  {active ? statusLabels[0] : statusLabels[1]}
-                  <span className="tsf-pulse" aria-hidden="true" />
-                </span>
-                <span className="tsf-stat-c">
-                  {statusCaption} <span className="tsf-status-hint">{active ? statusHints[0] : statusHints[1]}</span>
-                </span>
-              </button>
-              <div className="tsf-stat">
-                <span className="tsf-stat-v">
-                  <span key={punch} className={punch ? "tsf-bump" : undefined}>
-                    <Odometer value={total} />
-                  </span>
-                  <span className="sr-only">{formatCount(total)}</span>
-                </span>
-                <span className="tsf-stat-c">{countLabel}</span>
+        {minimal ? (
+          <div className="tsf-min-band">
+            {((offices && offices.length > 0) || logoSrc) && (
+              <div className="tsf-min-offices" data-has-logo={logoSrc ? "true" : "false"}>
+                {logoSrc && (
+                  <div className="tsf-min-logo">
+                    <img src={logoSrc} alt={logoAlt ?? brand} />
+                  </div>
+                )}
+                {offices?.map((office) => (
+                  <div key={office.label} className="tsf-min-office">
+                    <strong>{office.label}</strong>
+                    <span>{office.detail}</span>
+                  </div>
+                ))}
               </div>
+            )}
+            <div className="tsf-min-word">
+              <p className="sr-only">{word}</p>
+              <Wordmark
+                word={word}
+                fontSerif={fontSerif}
+                weight={serifWeight}
+                color={ink}
+                halftone={halftone}
+                reduced={reduced}
+                visible={visible}
+              />
             </div>
-            <span className="tsf-gutcell" aria-hidden="true" />
-            <Blurb text={blurbText} reduced={reduced} visible={visible} />
-            <p className="sr-only">{word}</p>
-            <Wordmark
-              word={word}
-              fontSerif={fontSerif}
-              weight={serifWeight}
-              color={accentInk}
-              halftone={halftone}
-              reduced={reduced}
-              visible={visible}
-            />
           </div>
-        </div>
+        ) : (
+          <div className="tsf-ticket">
+            <button
+              type="button"
+              className="tsf-stub"
+              style={{ clipPath: stubClip }}
+              onClick={dispatch}
+              aria-label={stubAriaLabel ?? "Punch the stub (" + formatCount(total) + ")"}
+            >
+              <Mark style={{ transform: "rotate(" + punch * 90 + "deg)" }} />
+              <span className="tsf-stub-tip" aria-hidden="true">
+                {stubTip}
+              </span>
+            </button>
+            <div className="tsf-main" style={{ clipPath: mainClip }}>
+              <div className="tsf-stats">
+                <button type="button" className="tsf-status" aria-pressed={active} onClick={toggle}>
+                  <span className="tsf-stat-v">
+                    {active ? statusLabels[0] : statusLabels[1]}
+                    <span className="tsf-pulse" aria-hidden="true" />
+                  </span>
+                  <span className="tsf-stat-c">
+                    {statusCaption} <span className="tsf-status-hint">{active ? statusHints[0] : statusHints[1]}</span>
+                  </span>
+                </button>
+                <div className="tsf-stat">
+                  <span className="tsf-stat-v">
+                    <span key={punch} className={punch ? "tsf-bump" : undefined}>
+                      <Odometer value={total} />
+                    </span>
+                    <span className="sr-only">{formatCount(total)}</span>
+                  </span>
+                  <span className="tsf-stat-c">{countLabel}</span>
+                </div>
+              </div>
+              <span className="tsf-gutcell" aria-hidden="true" />
+              <Blurb text={blurbText} reduced={reduced} visible={visible} />
+              <p className="sr-only">{word}</p>
+              <Wordmark
+                word={word}
+                fontSerif={fontSerif}
+                weight={serifWeight}
+                color={accentInk}
+                halftone={halftone}
+                reduced={reduced}
+                visible={visible}
+              />
+            </div>
+          </div>
+        )}
 
         <footer className="tsf-foot">
           <span className="tsf-copy">

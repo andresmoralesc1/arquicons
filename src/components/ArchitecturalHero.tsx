@@ -1,5 +1,6 @@
 import SketchCityHero from "@/components/ui/sketch-city-hero"
 import { ArrowRight } from "lucide-react"
+import { BRAND_LOGOS } from "@/data/arquiconsData"
 
 interface ArchitecturalHeroProps {
   onSelectSector?: (sectorId: string) => void
@@ -12,12 +13,15 @@ export default function ArchitecturalHero({ onSelectSector }: ArchitecturalHeroP
       <div className="relative">
         <SketchCityHero
           brand="ARQUICONS"
+          logoSrc={BRAND_LOGOS.corporate}
+          logoAlt="Construcciones Arquicons — Arquitectos e Ingenieros S.A.S."
           menuLabel="Sectores"
           menuItems={[
             { label: "Residencial", href: "#sectores", onSelect: () => onSelectSector?.("residencial") },
             { label: "Comercial y Oficinas", href: "#sectores", onSelect: () => onSelectSector?.("comercial") },
             { label: "Industrial", href: "#sectores", onSelect: () => onSelectSector?.("industrial") },
             { label: "Hoteles y Hospitalidad", href: "#sectores", onSelect: () => onSelectSector?.("hoteles") },
+            { label: "Estaciones de Servicio (EDS)", href: "#sectores", onSelect: () => onSelectSector?.("eds") },
             { label: "Comparador 3D BIM", href: "#comparador-3d" },
             { label: "Calculadora de Costos", href: "#calculadora" },
           ]}

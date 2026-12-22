@@ -1,12 +1,17 @@
 import TicketStubFooter from "@/components/ui/ticket-stub-footer"
+import { BRAND_LOGOS } from "@/data/arquiconsData"
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
     <TicketStubFooter
+      minimal
+      className="print:hidden"
       brand="ARQUICONS"
       wordmark="Arquicons"
+      logoSrc={BRAND_LOGOS.corporate}
+      logoAlt="Construcciones Arquicons — Arquitectos e Ingenieros S.A.S."
       company="ARQUICONS S.A.S."
       year={currentYear}
       sections={[
@@ -21,16 +26,16 @@ export default function Footer() {
       ]}
       defaultSection={0}
       eyebrow={[
-        "Diseño BIM 3D · Colombia y Costa Rica",
-        "Normativa NSR-10 · CSCR 2010/2014",
-        "ISO 9001 · Gerencia integral de obra",
+        "Bogotá D.C. · San José, Escazú",
+        "Diseño BIM 3D · NSR-10 y CSCR",
+        "Arquitectura e Ingeniería Constructora",
       ]}
-      headline={["Diseñamos en 3D.", "Construimos precisión."]}
-      description="Firma interdisciplinaria de arquitectos e ingenieros constructores. Especialistas en modelado BIM, cálculo sismorresistente, licencias de curaduría y ejecución de obra en Bogotá y San José."
+      headline={["Proyectamos en 3D.", "Construimos con rigor."]}
+      description="Firma colombo-costarricense de arquitectura, ingeniería estructural, trámites de curaduría y gerencia integral de obra."
       cta={{ label: "Cotizar proyecto", href: "#cotizar" }}
       linkGroups={[
         {
-          title: "Sectores",
+          title: "Especialidades",
           links: [
             { label: "Residencial", href: "#sectores" },
             { label: "Comercial y Oficinas", href: "#sectores" },
@@ -43,30 +48,31 @@ export default function Footer() {
         {
           title: "Contacto",
           links: [
-            { label: "COL +57 317 078 4736", href: "tel:+573170784736" },
-            { label: "Fijo (601) 549 9263", href: "tel:+576015499263" },
-            { label: "CRI +506 715 156 05", href: "tel:+50671515605" },
+            { label: "Bogotá · +57 317 078 4736", href: "tel:+573170784736" },
+            { label: "Fijo · (601) 549 9263", href: "tel:+576015499263" },
+            { label: "San José · +506 715 156 05", href: "tel:+50671515605" },
             { label: "contacto@arquicons.co", href: "mailto:contacto@arquicons.co" },
             {
-              label: "WhatsApp Bogotá",
+              label: "WhatsApp Colombia",
               href: "https://wa.me/573170784736?text=Hola%20Arquicons,%20quisiera%20cotizar%20un%20proyecto%20de%20construcción%20en%20Colombia.",
             },
             {
-              label: "WhatsApp San José",
+              label: "WhatsApp Costa Rica",
               href: "https://wa.me/50671515605?text=Hola%20Arquicons,%20quisiera%20información%20sobre%20proyectos%20en%20Costa%20Rica.",
             },
           ],
         },
       ]}
-      statusLabels={["En línea", "En pausa"]}
-      statusCaption="Estudio Binacional"
-      statusHints={["· pausar", "· activar"]}
-      count={85000}
-      countLabel="m² Construidos"
-      rate={0}
-      stubTip="Sellar"
-      stubAriaLabel="Sellar plano y lanzar pulso en el globo de cobertura"
-      blurb="Sede Bogotá: Calle 130 N° 58-20, Of. 301-303 (4°43′N 74°04′W). Sede San José: Plaza Roble Edif. 5, Escazú (9°56′N 84°08′W). Arquitectura e Ingeniería Constructora."
+      offices={[
+        {
+          label: "Sede Bogotá D.C.",
+          detail: "Calle 130 N° 58-20, Of. 301-303 · C.C. Plaza Aventura",
+        },
+        {
+          label: "Sede San José, CR",
+          detail: "Centro Corporativo Plaza Roble, Edif. 5 · San Rafael de Escazú",
+        },
+      ]}
       legal={[
         { label: "Todos los derechos reservados" },
         { label: "Bogotá · San José", href: "#sedes" },
@@ -77,9 +83,9 @@ export default function Footer() {
       background="#181716"
       ink="#f4ece1"
       muted="#9c9488"
-      accent="#f05431"
-      accentDeep="#cc3e20"
-      accentInk="#181716"
+      accent="#dc2626"
+      accentDeep="#b91c1c"
+      accentInk="#f4ece1"
       fontSans='"Plus Jakarta Sans", "Bricolage Grotesque", system-ui, sans-serif'
       fontSerif='"Newsreader", Georgia, "Times New Roman", serif'
       fontMono='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'

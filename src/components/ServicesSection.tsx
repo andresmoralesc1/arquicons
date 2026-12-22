@@ -14,6 +14,7 @@ const SECTOR_QUOTE_MAP: Record<string, string> = {
   comercial: "Comercial",
   industrial: "Industrial",
   hoteles: "Hoteles",
+  eds: "EDS",
 }
 
 const TAB_LABELS: Record<string, string> = {
@@ -21,6 +22,7 @@ const TAB_LABELS: Record<string, string> = {
   comercial: "Comercial",
   industrial: "Industrial",
   hoteles: "Hotelero",
+  eds: "EDS",
 }
 
 export default function ServicesSection({
@@ -115,6 +117,15 @@ export default function ServicesSection({
           {/* Details */}
           <div key={activeService.id} className="arq-fade-up lg:col-span-5 space-y-7">
             <div className="space-y-3">
+              {activeService.logo && (
+                <div className="mb-4 inline-flex items-center rounded-lg border border-stone-200 bg-white px-4 py-3 shadow-xs">
+                  <img
+                    src={activeService.logo}
+                    alt={`Logo oficial — ${activeService.title}`}
+                    className="h-16 sm:h-20 w-auto object-contain"
+                  />
+                </div>
+              )}
               <span className="text-xs font-mono text-red-700 uppercase tracking-widest block">
                 {activeService.subtitle}
               </span>

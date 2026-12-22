@@ -21,6 +21,7 @@ export interface ServiceDetail {
   secondaryDescription: string
   features: string[]
   image: string
+  logo?: string
   stats: { value: string; label: string }
 }
 
@@ -133,7 +134,30 @@ export const SERVICES: ServiceDetail[] = [
     image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80',
     stats: { value: '-25%', label: 'Menor tiempo de ejecución con modulación' },
   },
+  {
+    id: 'eds',
+    title: 'Estaciones de Servicio (EDS)',
+    subtitle: 'Infraestructura Energética & Combustibles',
+    tagline: 'Diseño, licenciamiento y construcción integral de estaciones de servicio y zonas comerciales anexas.',
+    description: 'Contamos con una división especializada en ingeniería para estaciones de servicio (EDS), abarcando marquesinas estructurales, tanques subterráneos, islas de despacho y normativa de seguridad industrial.',
+    secondaryDescription: 'Desarrollamos proyectos llave en mano para combustibles líquidos, gas natural comprimido (GNC) y tiendas de conveniencia de alto flujo vehicular.',
+    features: [
+      'Marquesinas estructurales metálicas y cubiertas de gran luz',
+      'Obra civil para tanques subterráneos y tubería hermética',
+      'Islas de despacho, patios de maniobra y zonas de conveniencia',
+      'Licenciamiento ambiental, urbanístico y seguridad industrial',
+    ],
+    image: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80',
+    logo: '/assets/aistudio/Logo_Estaciones_de_Servicio_ALTA_CALIDAD_54409cfc.png',
+    stats: { value: '100%', label: 'Cumplimiento normativo de seguridad' },
+  },
 ]
+
+export const BRAND_LOGOS = {
+  corporate: '/assets/aistudio/Logo_Arquicons_Original_PNG_ae21584f.png',
+  eds: '/assets/aistudio/Logo_Estaciones_de_Servicio_ALTA_CALIDAD_54409cfc.png',
+  edsSilver: '/assets/aistudio/Logo_Estaciones_de_Servicio_Plata_ALTA_CALIDAD_be1d55a1.png',
+} as const
 
 export const PROJECTS: Project[] = [
   {

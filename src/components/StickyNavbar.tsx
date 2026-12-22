@@ -1,5 +1,6 @@
 import * as React from "react"
 import { Menu, X, ArrowRight } from "lucide-react"
+import { BRAND_LOGOS } from "@/data/arquiconsData"
 
 const SECTIONS = [
   { id: "pilares", label: "Pilares" },
@@ -79,10 +80,14 @@ export default function StickyNavbar() {
           {/* Zone 1: Brand */}
           <a
             href="#top"
-            className="font-mono font-semibold tracking-wider text-sm text-neutral-900 whitespace-nowrap shrink-0 hover:text-red-600 transition-colors"
+            className="flex items-center shrink-0 hover:opacity-85 transition-opacity"
             aria-label="ARQUICONS, volver al inicio"
           >
-            ARQUICONS
+            <img
+              src={BRAND_LOGOS.corporate}
+              alt="Construcciones Arquicons — Arquitectos e Ingenieros S.A.S."
+              className="h-9 sm:h-10 w-auto object-contain"
+            />
           </a>
 
           {/* Zone 2: Desktop navigation */}

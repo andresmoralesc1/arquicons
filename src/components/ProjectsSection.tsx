@@ -1,5 +1,5 @@
 import * as React from "react"
-import { PROJECTS, type Project } from "@/data/arquiconsData"
+import { BRAND_LOGOS, PROJECTS, type Project } from "@/data/arquiconsData"
 import { MapPin, X, ArrowUpRight, ArrowRight, Building2 } from "lucide-react"
 import type { QuotePrefill } from "@/components/QuoteSection"
 
@@ -65,6 +65,55 @@ export default function ProjectsSection({ onRequestQuote }: ProjectsSectionProps
                 {cat}
               </button>
             ))}
+          </div>
+        </div>
+
+        {/* EDS Division Identity Showcase */}
+        <div className="mb-12 rounded-2xl border border-stone-200 bg-[#faf3eb] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-10">
+          <div className="shrink-0 rounded-xl border border-stone-200 bg-white px-6 py-5 shadow-xs flex items-center justify-center lg:w-[340px]">
+            <img
+              src={BRAND_LOGOS.eds}
+              alt="Logo Construcciones Arquicons — División Estaciones de Servicio"
+              className="h-24 sm:h-28 w-auto object-contain"
+            />
+          </div>
+
+          <div className="flex-1 space-y-3">
+            <span className="text-xs font-mono uppercase tracking-widest text-red-700 font-medium block">
+              División Especializada · Infraestructura Energética
+            </span>
+            <h3 className="text-xl sm:text-2xl font-light tracking-tight text-neutral-900">
+              Estaciones de Servicio (EDS)
+            </h3>
+            <p className="text-sm text-neutral-700 leading-relaxed max-w-2xl">
+              Identidad oficial para nuestros proyectos de ingeniería, marquesinas estructurales,
+              tanques subterráneos, islas de despacho y zonas de conveniencia en Colombia y Costa Rica.
+            </p>
+            <div className="pt-1 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={() => setFilter(filter === "EDS" ? "Todos" : "EDS")}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-neutral-900 text-neutral-900 hover:bg-neutral-900 hover:text-white text-xs font-mono uppercase tracking-wider font-medium transition-colors"
+              >
+                <span>{filter === "EDS" ? "Ver todas las obras" : "Filtrar obras EDS"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  onRequestQuote?.({
+                    sector: "EDS",
+                    message: "Solicito cotización para un proyecto de Estación de Servicio (EDS).",
+                  })
+                }
+                className="group inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-mono uppercase tracking-wider font-medium transition-colors"
+              >
+                <span>Cotizar EDS</span>
+                <ArrowRight
+                  className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </button>
+            </div>
           </div>
         </div>
 
